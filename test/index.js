@@ -1,4 +1,6 @@
 var assert = require('assert')
+var { describe, it } = require('node:test')
+
 var escapeHtml = require('..')
 
 describe('escapeHtml(string)', function () {

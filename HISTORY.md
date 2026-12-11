@@ -1,3 +1,9 @@
+Unreleased
+==========
+
+  * Add ESM entry point and `exports` map, no behaviour change
+  * Add GitHub Actions test matrix for Node.js 18, 20, 22
+
 1.0.3 / 2015-09-01
 ==================
 

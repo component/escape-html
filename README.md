@@ -20,6 +20,25 @@ This is a [Node.js](https://nodejs.org/en/) module available through the
 $ npm install escape-html
 ```
 
+## Module formats
+
+The package ships CommonJS and an ES module wrapper. Both entry points export
+the same `escapeHtml` function:
+
+```js
+// ESM
+import escapeHtml from 'escape-html'
+
+// CommonJS
+var escapeHtmlCjs = require('escape-html')
+
+// both are the same function
+console.log(escapeHtml('<b>') === escapeHtmlCjs('<b>')) // true
+```
+
+The ESM entry point works on any Node.js that supports `exports`; Node.js 18
+or later is only needed to run the test suite, which uses `node:test`.
+
 ## API
 
 ### escapeHtml(string)
