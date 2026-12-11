@@ -9,6 +9,15 @@
     "utility"
   ],
   "repository": "component/escape-html",
+  "exports": {
+    ".": {
+      "import": "./index.mjs",
+      "require": "./index.js"
+    },
+    "./index.js": "./index.js",
+    "./index.mjs": "./index.mjs",
+    "./package.json": "./package.json"
+  },
   "devDependencies": {
     "benchmark": "2.1.4",
     "beautify-benchmark": "0.2.4",
@@ -19,19 +28,20 @@
     "eslint-plugin-node": "8.0.1",
     "eslint-plugin-promise": "4.0.1",
     "eslint-plugin-standard": "4.0.0",
-    "mocha": "5.2.0",
     "nyc": "13.1.0"
   },
   "files": [
     "HISTORY.md",
     "LICENSE",
     "README.md",
-    "index.js"
+    "index.js",
+    "index.mjs"
   ],
   "scripts": {
     "bench": "node benchmark/index.js",
+    "bench:compare": "node benchmark/compare.js",
     "lint": "eslint --plugin markdown --ext js,md .",
-    "test": "mocha test/",
+    "test": "node --test test/index.js test/esm.test.mjs",
     "test-cov": "nyc --reporter=html --reporter=text npm test"
   }
 }
